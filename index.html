@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>درس حروف المد - مدرسة محمد بن المثنى</title>
+    <style>
+        :root {
+            --school-color: #FF1493;
+            --gift-color: #483D8B;
+            --bg-grad: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            --accent-teal: #20B2AA;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-grad);
+            display: flex; flex-direction: column;
+            height: 100vh; height: -webkit-fill-available;
+            align-items: center; overflow: hidden;
+        }
+
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000; color: white; text-align: center;
+        }
+
+        .start-btn {
+            padding: 20px 50px; font-size: 1.8rem;
+            background: #FF4500; color: white; border: none;
+            border-radius: 50px; cursor: pointer;
+            box-shadow: 0 0 30px #FFD700; transition: 0.3s;
+        }
+
+        .start-btn:hover { transform: scale(1.1); background: #FF6347; }
+
+        .school-header {
+            width: 100%; text-align: center; padding: 10px 5px;
+            font-size: clamp(1rem, 4vw, 1.8rem); font-weight: bold;
+            color: #fff; text-shadow: 0 0 10px #FFD700, 2px 2px 5px #FF8C00;
+            flex-shrink: 0; animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        #video-container {
+            width: 95%; max-width: 950px; flex-grow: 1;
+            background: white; border: 6px solid #FFED00;
+            border-radius: 25px; position: relative;
+            display: flex; flex-direction: column;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin: 5px 0; overflow: hidden;
+        }
+
+        .top-bar {
+            padding: 10px 25px; background: #fff;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 4px dashed #FF9F1C; flex-shrink: 0; min-height: 110px;
+        }
+
+        #logo { height: clamp(65px, 13vh, 95px); width: auto; object-fit: contain; }
+
+        .lesson-tag { 
+            font-size: clamp(0.9rem, 3vw, 1.3rem); color: #555; 
+            font-weight: bold; background: #f8f8f8; padding: 8px 15px; border-radius: 15px;
+        }
+
+        .content-area {
+            flex-grow: 1; display: flex; justify-content: center;
+            align-items: center; text-align: center; padding: 20px;
+        }
+
+        .slide { display: none; width: 100%; animation: fadeIn 0.6s ease-out; }
+        .slide.active { display: block; }
+
+        h2 { font-size: clamp(1.6rem, 7vw, 2.8rem); color: #FF4500; margin-bottom: 15px; }
+        p { font-size: clamp(1.1rem, 4.5vw, 1.7rem); color: #333; line-height: 1.6; }
+        
+        .highlight { color: white; background: var(--accent-teal); padding: 4px 18px; border-radius: 20px; }
+
+        .example-box {
+            background: #fff9e6; border: 2px solid #FFD700;
+            padding: 15px; border-radius: 15px; margin-top: 15px;
+        }
+
+        .big-chars { font-size: clamp(2.5rem, 10vw, 4rem); color: #FFD700; margin: 10px 0; display: block; }
+
+        .gift-footer {
+            width: 95%; max-width: 900px; padding: 10px;
+            background: rgba(255, 255, 255, 0.9); border-radius: 15px;
+            border: 2px solid var(--gift-color); color: var(--gift-color);
+            font-size: clamp(0.75rem, 3.5vw, 1.1rem); font-weight: bold;
+            text-align: center; margin-bottom: 10px; flex-shrink: 0;
+        }
+
+        /* شريط تقدم "نبضي" يتفاعل مع الصوت */
+        .progress-bar {
+            height: 6px; background: #FF4500; width: 0%;
+            position: absolute; bottom: 0;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #FFD700, 2px 2px 5px #FF8C00; }
+            to { text-shadow: 0 0 20px #FFF, 4px 4px 15px #FF1493; }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <div>
+            <h1 style="font-size: 2.5rem; margin-bottom: 20px;">مغامرة حروف المد 📖</h1>
+            <p style="font-size: 1.2rem; margin-bottom: 30px;">جاهز لرحلة تعليمية ممتعة؟</p>
+            <button class="start-btn" onclick="startLesson()">ابدأ العرض الصوتي ▶️</button>
+        </div>
+    </div>
+
+    <div class="school-header">مدرسة محمد بن المثنى الإبتدائية</div>
+
+    <div id="video-container">
+        <div class="top-bar">
+            <img src="logo.png" id="logo" alt=" " onerror="this.style.opacity='0'">
+            <div class="lesson-tag">📚 المعلم الناطق</div>
+        </div>
+
+        <div class="content-area">
+            <div class="slide active">
+                <h2>ما هي حروف المد؟</h2>
+                <p>حروف المد هي حروف تُطيل الصوت عند النطق، وهي ثلاثة: الألف، والواو، والياء. يسمى هذا النوع بالمد الطبيعي، ومقداره حركتان.</p>
+                <span class="big-chars">ا ، و ، ي</span>
+            </div>
+
+            <div class="slide">
+                <h2>أولاً: المد بالألف</h2>
+                <p>يكون عندما يأتي قبل الألف حرف مفتوح، والألف تكون ساكنة دائماً. أمثلة: قَال، نام، باب، كتاب، سحاب. في كلمة قال نمد الصوت: قا.</p>
+            </div>
+
+            <div class="slide">
+                <h2>ثانياً: المد بالواو</h2>
+                <p>يكون عندما يأتي قبل الواو حرف مضموم، والواو ساكنة. أمثلة: يقول، نور، رسول، يعود، قلوب. في كلمة يقول نمد الصوت: قو.</p>
+            </div>
+
+            <div class="slide">
+                <h2>ثالثاً: المد بالياء</h2>
+                <p>يكون عندما يأتي قبل الياء حرف مكسور، والياء ساكنة. أمثلة: كبير، جميل، سميع، بعيد، كريم. في كلمة كبير نمد الصوت: بي.</p>
+            </div>
+
+            <div class="slide">
+                <h2>القاعدة الذهبية 🌟</h2>
+                <p>الألف يسبقه فتح، والواو يسبقها ضم، والياء يسبقها كسر. إذا وُجد التطابق بين الحركة وحرف المد نمد الصوت حركتين.</p>
+            </div>
+        </div>
+
+        <div class="progress-bar" id="pBar"></div>
+    </div>
+
+    <div class="gift-footer">
+        ✨ مشاركة من الطالب المبدع: <span style="color: #FF1493;">أحمد فهد</span> | إهداء للأستاذة: <span style="color: #FF1493;">عيدة القحطاني</span> ❤️
+    </div>
+
+    <script>
+        let currentIdx = 0;
+        const allSlides = document.querySelectorAll('.slide');
+        const pBar = document.getElementById('pBar');
+        const synth = window.speechSynthesis;
+
+        function speak(text, callback) {
+            synth.cancel();
+            const msg = new SpeechSynthesisUtterance();
+            msg.text = text;
+            msg.lang = 'ar-SA';
+            msg.rate = 0.9;
+            msg.pitch = 1.0;
+
+            // عند انتهاء النطق تماماً
+            msg.onend = function() {
+                // شريط التقدم يكتمل عند انتهاء الصوت
+                pBar.style.width = '100%';
+                // انتظار ثانيتين للاستيعاب قبل الانتقال
+                setTimeout(callback, 2000); 
+            };
+
+            // تحريك شريط التقدم ببطء أثناء النطق (تخميني بناءً على طول النص)
+            pBar.style.transition = `width ${text.length / 10}s linear`;
+            pBar.style.width = '90%';
+            
+            synth.speak(msg);
+        }
+
+        function startLesson() {
+            document.getElementById('overlay').style.display = 'none';
+            runSequence();
+        }
+
+        function runSequence() {
+            // تصفير شريط التقدم
+            pBar.style.transition = 'none';
+            pBar.style.width = '0%';
+            
+            // إظهار الشريحة
+            allSlides.forEach(s => s.classList.remove('active'));
+            allSlides[currentIdx].classList.add('active');
+
+            // نطق المحتوى
+            const textToSpeak = allSlides[currentIdx].innerText;
+            
+            speak(textToSpeak, () => {
+                currentIdx = (currentIdx + 1) % allSlides.length;
+                runSequence(); // العودة للبداية بعد انتهاء الشرائح (Loop)
+            });
+        }
+    </script>
+</body>
+</html>
